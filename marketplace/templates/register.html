@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="csrf-token" content="{{ csrf_token }}">
+  <title>Register | AI Marketplace</title>
+  {% load static %}
+  <link rel="stylesheet" href="{% static 'style.css' %}">
+  <style>
+    .message { text-align: center; margin-top: 10px; font-size: 14px; }
+    .error { color: #ff6b6b; }
+    .success { color: #00ff99; }
+  </style>
+</head>
+<body>
+  <div class="wrapper">
+    <form id="registerForm" autocomplete="off">
+      <h2>Register</h2>
+
+      <div class="input-field">
+        <input type="text" id="username" required autocomplete="off">
+        <label>Enter your Username</label>
+      </div>
+
+      <div class="input-field">
+        <input type="email" id="email" required autocomplete="off">
+        <label>Enter your Email</label>
+      </div>
+
+      <div class="input-field">
+        <input type="password" id="password" required autocomplete="new-password">
+        <label>Enter your Password</label>
+      </div>
+
+      <div class="input-field">
+        <input type="password" id="confirm_password" required autocomplete="new-password">
+        <label>Confirm your Password</label>
+      </div>
+
+      <button type="submit">Register</button>
+      <div id="msg" class="message"></div>
+
+      <div class="register">
+        <p>Already have an account? <a href="/api/login/">Log In</a></p>
+      </div>
+    </form>
+  </div>
+
+  <script>
+  const form = document.getElementById('registerForm');
+  const msg = document.getElementById('msg');
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    msg.textContent = '';
+    msg.className = 'message';
+
+    const username = document.getElementById('username').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const password = document.getElementById('password').value.trim();
+    const confirm_password = document.getElementById('confirm_password').value.trim();
+
+    if (password !== confirm_password) {
+      msg.textContent = "Passwords don't match!";
+      msg.classList.add('error');
+      return;
+    }
+
+    const csrftoken = document.querySelector('meta[name="csrf-token"]').getAttribute('content');
+
+    try {
+      const response = await fetch('/api/register/', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'X-CSRFToken': csrftoken
+        },
+        body: JSON.stringify({ username, email, password })
+      });
+
+      const data = await response.json();
+
+      if (response.ok) {
+        msg.textContent = 'Registration successful! Redirecting to login...';
+        msg.classList.add('success');
+
+        setTimeout(() => {
+          window.location.href = '/login/';
+        }, 1500);
+      } else {
+        msg.textContent = data.detail || 'Error registering user.';
+        msg.classList.add('error');
+      }
+    } catch (error) {
+      msg.textContent = 'Error connecting to the server.';
+      msg.classList.add('error');
+    }
+  });
+
+  </script>
+</body>
+</html>

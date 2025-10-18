@@ -1,0 +1,6 @@
+/ecom/
+media/
+ecommerce/__pycache__/
+marketplace/__pycache__/
+
+db.sqlite3
