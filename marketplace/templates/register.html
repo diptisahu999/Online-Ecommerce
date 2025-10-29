@@ -70,7 +70,7 @@
     const csrftoken = document.querySelector('meta[name="csrf-token"]').getAttribute('content');
 
     try {
-      const response = await fetch('/api/register/', {
+      const response = await fetch('/api/register1/', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -86,7 +86,7 @@
         msg.classList.add('success');
 
         setTimeout(() => {
-          window.location.href = '/login/';
+          window.location.href = '/api/login/';
         }, 1500);
       } else {
         msg.textContent = data.detail || 'Error registering user.';

@@ -141,7 +141,8 @@ from rest_framework.response import Response
 from rest_framework import status
 from django.contrib.auth.models import User
 from rest_framework_simplejwt.tokens import RefreshToken
-from django.shortcuts import render
+from django.shortcuts import render, redirect
+from rest_framework_simplejwt.tokens import RefreshToken, TokenError
 
 class UserLoginAPIView(APIView):
     permission_classes = [AllowAny]
@@ -161,10 +162,6 @@ class UserLoginAPIView(APIView):
         return Response({'detail': 'Invalid credentials'}, status=status.HTTP_401_UNAUTHORIZED)
 
 
-from rest_framework.views import APIView
-from rest_framework.response import Response
-from rest_framework import status
-from django.contrib.auth.models import User
 
 class UserRegisterAPIView(APIView):
     def post(self, request):
@@ -179,7 +176,21 @@ class UserRegisterAPIView(APIView):
         user.save()
         return Response({'detail': 'User created successfully'}, status=status.HTTP_201_CREATED)
 
+class UserLogoutAPIView(APIView):
+    permission_classes = [IsAuthenticated]
 
+    def post(self, request):
+        try:
+            refresh_token = request.data.get("refresh")
+            if not refresh_token:
+                return Response({"detail": "Refresh token is required"}, status=status.HTTP_400_BAD_REQUEST)
+
+            token = RefreshToken(refresh_token)
+            token.blacklist()  # requires token blacklist app enabled
+
+            return Response({"detail": "Logout successful"}, status=status.HTTP_200_OK)
+        except TokenError:
+            return Response({"detail": "Invalid or expired token"}, status=status.HTTP_400_BAD_REQUEST)
 
 
 
@@ -190,3 +201,11 @@ def login_page(request):
 
 def register_page(request):
     return render(request, 'register.html')
+
+
+from django.views.decorators.cache import never_cache
+from django.utils.decorators import method_decorator
+
+@never_cache
+def product_page(request):
+    return render(request, 'product.html')

@@ -41,6 +41,7 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     'rest_framework',
     'marketplace',
+    'rest_framework_simplejwt.token_blacklist',
 ]
 
 MIDDLEWARE = [

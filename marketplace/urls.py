@@ -1,6 +1,6 @@
 from django.urls import path
-from .views import UserAPIView, UserLoginAPIView, ProductView,ProductPurchaseAPIView,ProductListAPIView
-from .views import UserLoginAPIView, UserRegisterAPIView, login_page,register_page
+from .views import UserAPIView, UserLoginAPIView, ProductView,ProductPurchaseAPIView,ProductListAPIView,UserLogoutAPIView
+from .views import UserLoginAPIView, UserRegisterAPIView, login_page,register_page,product_page
 
 
 
@@ -17,10 +17,12 @@ urlpatterns = [
 
     path('login/', login_page, name='login_page'),
     path('register/', register_page, name='register_page'),
+    path('product/', product_page, name='product_page'),
 
     # API endpoints
     path('login1/', UserLoginAPIView.as_view(), name='api_login'),
-    path('register/', UserRegisterAPIView.as_view(), name='api_register'),
+    path('register1/', UserRegisterAPIView.as_view(), name='api_register'),
+    path('logout1/', UserLogoutAPIView.as_view(), name='api_logout'),
 
 
 ]
