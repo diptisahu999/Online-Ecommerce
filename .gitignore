@@ -1,6 +1,6 @@
 /ecom/
 media/
-ecommerce/static/image/
+marketplace/static/image/
 
 ecommerce/__pycache__/
 marketplace/__pycache__/
